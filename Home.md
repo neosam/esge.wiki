@@ -32,7 +32,7 @@ A module should provide at least an initRepl function which registers at the ter
     import qualified Esge.Run as ERun
     import Text.Parsec (Parsec)
 
-    initRepl :: ERun.ActionFactory ->  ERun.ReplLoader
+    initRepl :: ERun.ActionFactory ->  IO ERun.ReplLoader
     initRepl fac = ERun.replLoader (termModifier fac, init fac 
                                                              $ ET.ingame term)
 
