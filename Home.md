@@ -31,15 +31,16 @@ A module should provide at least an initRepl function which registers at the ter
     import qualified Esge.Cort as EC
     import qualified Esge.Run as ERun
 
-    initRepl :: ERun.ActionFactory -> ET.Terminal -> ERun.ReplLoader
-    initRepl fac term = ERun.replLoader (replCommands fac, init fac $ ET.ingame term)
+    initRepl :: ERun.ActionFactory ->  ERun.ReplLoader
+    initRepl fac = ERun.replLoader (termModifier fac, init fac 
+                                                             $ ET.ingame term)
 
     init :: ER.ActionFactory -> EC.Ingame -> ERun.IngameLoader
     init fac ingame = ERun.ingameLoader (plausabilityChecks,
                                          parserAddons,
                                          ingameModifier fac)
 
-    replCommands :: ER.ActionFactory -> [ET.Command]
+    replCommands :: ER.ActionFactory -> [ET.Terminal -> ET.Terminal]
     ...
 
     plausabilityChecks :: [EC.Storage] -> Bool
@@ -48,5 +49,5 @@ A module should provide at least an initRepl function which registers at the ter
     parserAddons :: [???]
     ...
 
-    ingameModifier :: ERun.ActionFactory -> [(EC.Ingame -> EC.Ingame)]
+    ingameModifier :: ERun.ActionFactory -> [EC.Ingame -> EC.Ingame]
     ...
