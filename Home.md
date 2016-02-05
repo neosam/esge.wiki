@@ -30,6 +30,7 @@ A module should provide at least an initRepl function which registers at the ter
     import qualified Esge.Terminal as ET
     import qualified Esge.Cort as EC
     import qualified Esge.Run as ERun
+    import Text.Parsec (Parsec)
 
     initRepl :: ERun.ActionFactory ->  ERun.ReplLoader
     initRepl fac = ERun.replLoader (termModifier fac, init fac 
@@ -46,7 +47,7 @@ A module should provide at least an initRepl function which registers at the ter
     plausabilityChecks :: EC.Ingame -> Bool
     ...
 
-    parserAddons :: [???]
+    parserAddons :: [Parsec String () EC.Storage]
     ...
 
     ingameModifier :: ERun.ActionFactory -> [EC.Ingame -> EC.Ingame]
