@@ -26,27 +26,27 @@ The goal is to start a game like this:
 ## Module design
 A module should provide at least an initRepl function which registers at the terminal und ingame.  It should have an encapsulated init which does only the ingame modifications.  Later there will be additional forms of game play, not just repl.
 
-   module MyAddon1 (init, initRepl) with
-   import qualified Esge.Terminal as ET
-   import qualified Esge.Cort as EC
-   import qualified Esge.Run as ERun
+    module MyAddon1 (init, initRepl) with
+    import qualified Esge.Terminal as ET
+    import qualified Esge.Cort as EC
+    import qualified Esge.Run as ERun
 
-   initRepl :: ERun.ActionFactory -> ET.Terminal -> ERun.ReplLoader
-   initRepl fac term = ERun.replLoader (replCommands fac, init fac $ ET.ingame term)
+    initRepl :: ERun.ActionFactory -> ET.Terminal -> ERun.ReplLoader
+    initRepl fac term = ERun.replLoader (replCommands fac, init fac $ ET.ingame term)
 
-   init :: ER.ActionFactory -> EC.Ingame -> ERun.IngameLoader
-   init fac ingame = ERun.ingameLoader (plausabilityChecks,
-                                        parserAddons,
-                                        ingameModifier fac)
+    init :: ER.ActionFactory -> EC.Ingame -> ERun.IngameLoader
+    init fac ingame = ERun.ingameLoader (plausabilityChecks,
+                                         parserAddons,
+                                         ingameModifier fac)
 
-   replCommands :: ER.ActionFactory -> [ET.Command]
-   ...
+    replCommands :: ER.ActionFactory -> [ET.Command]
+    ...
 
-   plausabilityChecks :: [EC.Storage] -> Bool
-   ...
+    plausabilityChecks :: [EC.Storage] -> Bool
+    ...
 
-   parserAddons :: [???]
-   ...
+    parserAddons :: [???]
+    ...
 
-   ingameModifier :: ERun.ActionFactory -> [(EC.Ingame -> EC.Ingame)]
-   ...
+    ingameModifier :: ERun.ActionFactory -> [(EC.Ingame -> EC.Ingame)]
+    ...
