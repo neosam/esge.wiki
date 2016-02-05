@@ -43,7 +43,7 @@ A module should provide at least an initRepl function which registers at the ter
     replCommands :: ER.ActionFactory -> [ET.Terminal -> ET.Terminal]
     ...
 
-    plausabilityChecks :: [EC.Storage] -> Bool
+    plausabilityChecks :: EC.Ingame -> Bool
     ...
 
     parserAddons :: [???]
