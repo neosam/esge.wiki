@@ -81,3 +81,43 @@ Its properties are
 * Description
 * Weight - Individual must be strong enough to pick it up
 * Space - Individual must have enough space to store it somewhere
+
+## New Actions
+### Infinity Action
+    InfinityAction :: EC.Action -> EC.Action
+
+Runs the given action in every frame.
+
+Produces an Action which does these things:
+1. Run Action from first argument
+1. Register itself for next frame
+
+Should be used for things like health check
+which definitely have to run forever.   It will not be possible to remove this Action.  
+
+### CondInfinityAction
+    CondInfinityAction :: (EC.Ingame -> Bool) -> EC.Action -> EC.Action
+
+Only runs on conditions.  Runs the given action if the first function returns true.
+
+It will not be possible to remove this Action.
+
+### CondDropableAction
+   CondDropableAction :: (EC.Ingame -> Bool) -> EC.Action -> EC.Action
+
+Runs Acion as long as condition is True.  Will drop the Action when it's False.
+
+### CondSingleAction
+    CondSingleAction :: (EC.Ingame -> Bool) -> EC.Action -> EC.Action
+
+Runs the Action only once when the test becomes true. 
+
+### DelayAction
+    DelayAction :: (Int, Float) -> EC.Action -> EC.Action
+
+Will delay Action as long as specified.  The first Int will only be used by the repl and is the iteration count and the second one will be used for implementations with FPS and are seconds.
+
+### ShortDelayAction
+    ShortDelayAction :: Float -> EC.Action -> EC.Action
+
+Used for Actions which are only delayed about a second and immediatally executed in the next repl iteration.
