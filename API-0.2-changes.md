@@ -88,7 +88,8 @@ Its properties are
 
 Runs the given action in every frame.
 
-Produces an Action which does these things:
+Produces an Action which does
+
 1. Run Action from first argument
 1. Register itself for next frame
 
