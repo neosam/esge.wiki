@@ -104,7 +104,7 @@ Only runs on conditions.  Runs the given action if the first function returns tr
 It will not be possible to remove this Action.
 
 ### CondDropableAction
-   CondDropableAction :: (EC.Ingame -> Bool) -> EC.Action -> EC.Action
+    CondDropableAction :: (EC.Ingame -> Bool) -> EC.Action -> EC.Action
 
 Runs Acion as long as condition is True.  Will drop the Action when it's False.
 
