@@ -56,6 +56,7 @@ A module should provide at least an initRepl function which registers at the ter
 The only change is inside the parser module because the custom parser addons have to be passed.
 
 Additional type is:
+
     type BlockParser = Parsec String () EC.Storage
 
     loadFile :: FilePath -> IO (Either ParseError [Storage])
