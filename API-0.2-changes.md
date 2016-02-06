@@ -110,7 +110,7 @@ Runs Acion as long as condition is True.  Will drop the Action when it's False.
 ### CondSingleAction
     CondSingleAction :: (EC.Ingame -> Bool) -> EC.Action -> EC.Action
 
-Runs the Action only once when the test becomes true. 
+Runs the Action only once when the test becomes True.  This will be used for the game trigger later. 
 
 ### DelayAction
     DelayAction :: (Int, Float) -> EC.Action -> EC.Action
