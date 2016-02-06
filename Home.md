@@ -12,7 +12,6 @@ The goal is to start a game like this:
     -- Load a second addon module
     import qualified MyAddon2 as A2
 
-
     main :: IO ()
     main = do
         -- Initialize everything, load story file, run plausability chacks
@@ -52,3 +51,20 @@ A module should provide at least an initRepl function which registers at the ter
 
     ingameModifier :: ERun.ActionFactory -> [EC.Ingame -> EC.Ingame]
     ...
+
+## API changes
+The only change is inside the parser module because the custom parser addons have to be passed.
+
+Additional type is:
+    type BlockParser = Parsec String () EC.Storage
+
+    loadFile :: FilePath -> IO (Either ParseError [Storage])
+will become
+
+    loadFile :: [BlockParser] -> FilePath -> IO (Either ParseError [Storage])
+and
+
+    loadString :: SourceName -> String -> Either ParseError [Storage]
+will become
+
+    loadString :: [BlockParser] -> SourceName -> String -> Either ParseError [Storage]
