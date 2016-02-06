@@ -69,3 +69,15 @@ and
 will become
 
     loadString :: [BlockParser] -> SourceName -> String -> Either ParseError [Storage]
+
+
+
+## New Storage types
+### Item
+Something which lies around in rooms and can be picked up.  Nothing more will be possible yet since trigger are not yet part of v0.2.
+
+Its properties are
+* Name
+* Description
+* Weight - Individual must be strong enough to pick it up
+* Space - Individual must have enough space to store it somewhere
