@@ -20,8 +20,8 @@ The goal is to start a game like this:
             ERun.initRepl $
             -- Add the custom modules
             A1.initRepl $
-            A2.initRepl $
-            ERun.initReplEmpty
+            A2.initRepl
+                ERun.defaultRepl
 
 ## Module design
 A module should provide at least an initRepl function which registers at the terminal und ingame.  It should have an encapsulated init which does only the ingame modifications.  Later there will be additional forms of game play, not just repl.
