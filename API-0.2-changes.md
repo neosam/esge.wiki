@@ -17,7 +17,7 @@ The goal is to start a game like this:
         -- Initialize everything, load story file, run plausability chacks
         ERun.runRepl "storyFile.esge" [
                 -- Provide the esge defaults
-                ERunDefaults,
+                ERun.defaults,
                 -- Add the custom modules
                 A1.initRepl,
                 A2.initRepl
