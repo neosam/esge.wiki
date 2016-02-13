@@ -41,16 +41,16 @@ A module should provide at least an initRepl function which registers at the ter
                                          parserAddons,
                                          ingameModifier fac)
 
-    replCommands :: ER.ActionFactory -> [ET.Terminal -> ET.Terminal]
+    replCommands :: ER.ActionFactory -> [ERun.TermMod]
     ...
 
-    plausabilityChecks :: [EC.Ingame -> ERun.PCheck]
+    plausabilityChecks :: [ERun.PCheck]
     ...
 
-    parserAddons :: [Parsec String () EC.Storage]
+    parserAddons :: [EP.BlockParser]
     ...
 
-    ingameModifier :: ERun.ActionFactory -> [EC.Ingame -> EC.Ingame]
+    ingameModifier :: ERun.ActionFactory -> [ERun.IngameMod]
     ...
 
 ## API changes
