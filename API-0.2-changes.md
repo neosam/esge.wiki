@@ -36,7 +36,7 @@ A module should provide at least an initRepl function which registers at the ter
     initRepl fac = ERun.replLoader (termModifier fac, init fac 
                                                              $ ET.ingame term)
 
-    init :: ER.ActionFactory -> EC.Ingame -> ERun.IngameLoader
+    init :: ER.ActionFactory -> EC.Ingame -> IO ERun.IngameLoader
     init fac ingame = ERun.ingameLoader (plausabilityChecks,
                                          parserAddons,
                                          ingameModifier fac)
