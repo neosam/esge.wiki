@@ -1,4 +1,4 @@
-# Version 2 api changes
+# Version 0.2 api changes
 ## Goal
 The goal is to start a game like this:
 
