@@ -1,12 +1,22 @@
-* Idea
+# Idea
 Internal storage is based on Haskell Strings and Lists.  This costs much more CPU power and memory as it should.  While it's simpler to work with the current approach, it shouldn't be removed yet.  Storage should get an additional contructor which allows to store binary data.  The Storageable instance can decide how to store the data.
 
-==
-data Storage = Storage String String MetaList
-             | BinStorage String String BinData
-==
+#+BEGIN_EXAMPLE
+`data Storage = Storage String String MetaList
+  | BinStorage String String BinData`
+#+END_EXAMPLE
+
+Strings should also be replaced by Text but this document should focus on BinStorage.  
 
 To make it simpler, Esge should provide an API to create, store and access this data.
 
-* Usage
+* Features
+In order to create games, the storage system should be fast but also flexible.  It should be possible to create and extend storage types.  The access to the attribute should be as quick as possible.
 
+* BinData
+A BinData contains an index dictionary which is an array of n Integers for a type of n types.  The other attribute is a simple strict ByteString which contains the actual data.  The dictionary stores the position of its attribute.
+
+The definition of a BinData could look like this:
+
+#+BEGIN_EXAMPLE
+data BinData = BinData 
